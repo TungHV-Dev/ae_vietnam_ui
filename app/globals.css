@@ -1,0 +1,89 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap');
+
+:root {
+  color-scheme: light;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply bg-sky-50 text-ink dark:bg-slate-950 dark:text-slate-100;
+  font-family: 'Space Grotesk', system-ui, -apple-system, sans-serif;
+  background-image:
+    radial-gradient(1200px 700px at 15% -10%, rgba(59, 130, 246, 0.22) 0%, transparent 60%),
+    radial-gradient(900px 600px at 110% 5%, rgba(14, 165, 233, 0.16) 0%, transparent 55%);
+}
+
+.dark body {
+  background-image:
+    radial-gradient(1200px 600px at 10% -10%, rgba(59, 130, 246, 0.22) 0%, transparent 60%),
+    radial-gradient(900px 500px at 110% 10%, rgba(14, 165, 233, 0.16) 0%, transparent 55%);
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@keyframes bounceSoft {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-7px); }
+}
+.animate-bounce-slow {
+  animation: bounceSoft 2.2s ease-in-out infinite;
+}
+
+@keyframes imageFade {
+  0% { transform: scale(1.03); opacity: 0.6; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+@keyframes floatSoft {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+
+.animate-image-fade {
+  animation: imageFade 1.2s ease-out both;
+}
+
+.animate-float {
+  animation: floatSoft 4s ease-in-out infinite;
+}
+
+@keyframes loginSlide {
+  0% { opacity: 0; transform: scale(1.03); }
+  8% { opacity: 1; transform: scale(1); }
+  33% { opacity: 1; transform: scale(1); }
+  41% { opacity: 0; transform: scale(1.02); }
+  100% { opacity: 0; }
+}
+
+.login-slide {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  animation: loginSlide 15s infinite;
+  opacity: 0;
+}
+.login-slide:nth-child(1) { animation-delay: 0s; }
+.login-slide:nth-child(2) { animation-delay: 5s; }
+.login-slide:nth-child(3) { animation-delay: 10s; }
+
+@keyframes fadeSlide {
+  0% { opacity: 0; transform: scale(1.03); }
+  8% { opacity: 1; transform: scale(1); }
+  33% { opacity: 1; transform: scale(1); }
+  41% { opacity: 0; transform: scale(1.02); }
+  100% { opacity: 0; }
+}
